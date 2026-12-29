@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg-page: #050811;
+  --bg-card: #0c1222;
+  --bg-card-elevated: #11192e;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --map-bg: #080d1a;
+}
+
+html.light {
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f8fafc;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --map-bg: #e2e8f0;
+  color-scheme: light;
+}
+
+/* Crisp light-mode surface & contrast adaptation */
+html.light header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+html.light .bg-slate-900,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/95 {
+  background-color: #f8fafc !important;
+}
+html.light .bg-slate-800,
+html.light .bg-slate-800\/70,
+html.light .bg-slate-800\/80 {
+  background-color: #e2e8f0 !important;
+}
+html.light .bg-slate-950\/85 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+html.light .border-slate-700\/40,
+html.light .border-slate-700\/50,
+html.light .border-slate-700\/60,
+html.light .border-slate-800,
+html.light .border-slate-800\/50,
+html.light .border-slate-800\/60,
+html.light .border-slate-800\/70 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html.light .text-slate-100,
+html.light .text-slate-200 {
+  color: #0f172a !important;
+}
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+html.light .text-amber-300,
+html.light .text-amber-200 {
+  color: #b45309 !important;
+}
+html.light .text-emerald-400,
+html.light .text-emerald-300 {
+  color: #047857 !important;
+}
+html.light .text-sky-300 {
+  color: #0369a1 !important;
+}
+html.light .text-violet-300 {
+  color: #6d28d9 !important;
+}
+html.light .text-pink-300 {
+  color: #be185d !important;
+}
+html.light .text-cyan-300 {
+  color: #0e7490 !important;
+}
+html.light .divide-slate-800\/50 > :not(:last-child),
+html.light .divide-slate-800\/60 > :not(:last-child) {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light select,
+html.light input[type="date"],
+html.light input[type="text"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.panel-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.panel-subtle {
+  background-color: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Leaflet overrides for clean dark/light integration */
+.leaflet-container {
+  background: var(--map-bg) !important;
+  font-family: var(--font-sans) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(5, 8, 17, 0.65) !important;
+  color: #64748b !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #94a3b8 !important;
+}
+html.light .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #64748b !important;
+}
+.nyc-zone-tooltip {
+  background: rgba(9, 14, 28, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  color: #f1f5f9 !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+  font-size: 12px !important;
+}
+.nyc-zone-tooltip::before {
+  display: none !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html.light .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
